@@ -11,6 +11,22 @@ UI runs in your PC browser and on your phone over the local network.
 No Docker, no installed service, no auto-start. Start it when you want it,
 stop it with `Ctrl+C`.
 
+## Why this exists
+
+input-remapper is excellent at what it does, but configuring it normally means
+working through a Linux desktop dialog or editing preset JSON by hand. There
+was no quick, Synapse-style way to see the Orbweaver's physical layout, read
+every mapped key at a glance, and change one from whatever device is nearby.
+
+Input Synapse is deliberately small: a local Python server that reuses
+input-remapper's own presets and control CLI, plus a responsive web UI. No
+account, cloud sync, telemetry, database, or background daemon. It is for
+people who already run input-remapper on Linux and want a fast visual editor
+for the Orbweaver — including from a phone on the same LAN.
+
+This is an unofficial project and is not affiliated with Razer or
+input-remapper.
+
 ![Input Synapse web UI](assets/screenshot.png)
 
 ## What it does
@@ -181,6 +197,26 @@ thumb: pad up/left/right/down + 2 buttons (Alt / Space)
 
 If your unit reports different default codes, edit the slot table at the top of
 `isynapse_core.py` — everything else is driven by the preset file.
+
+## How this was built (vibe-coded disclosure)
+
+This project was built iteratively with heavy AI assistance — the "vibe coded"
+approach. It was driven by real use on an Orbweaver, but it has not been through
+formal architecture review, a security audit, or a comprehensive automated test
+suite.
+
+- **Tested:** preset create/save/delete, autoload, layout rendering, the JSON
+  API, tokenless local operation, server shutdown, responsive phone layout, and
+  the PWA assets.
+- **Not exhaustively tested:** every input-remapper version and device pairing,
+  every macro/multi-input preset shape, long-running use, or real Apply/Stop
+  behavior across different hardware.
+- **Expect rough edges:** naming, error messages, and some code paths may be
+  inconsistent or unidiomatic.
+
+Please back up presets before relying on it, review the code before running it
+somewhere important, and keep it on a trusted network. Issues and pull requests
+are welcome. There is no warranty; use it at your own risk.
 
 ## Files
 
