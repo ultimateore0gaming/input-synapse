@@ -218,6 +218,10 @@ Please back up presets before relying on it, review the code before running it
 somewhere important, and keep it on a trusted network. Issues and pull requests
 are welcome. There is no warranty; use it at your own risk.
 
+## License
+
+MIT — see [LICENSE](LICENSE).
+
 ## Files
 
 ```
