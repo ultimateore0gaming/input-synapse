@@ -22,13 +22,6 @@ const LABELS = {
 const BTN_LABELS = { LEFT: "LMB", RIGHT: "RMB", MIDDLE: "MMB", SIDE: "Side", EXTRA: "Extra" };
 const ARROWS = { up: "UP", down: "DOWN", left: "LEFT", right: "RIGHT" };
 
-let token = new URLSearchParams(location.search).get("token") || localStorage.getItem("isyn.token") || "";
-if (new URLSearchParams(location.search).get("token")) {
-  localStorage.setItem("isyn.token", token);
-  const clean = location.pathname + location.hash;
-  history.replaceState(null, "", clean);
-}
-
 const state = {
   devices: [],
   device: null,
@@ -55,7 +48,6 @@ function fmtSymbol(symbol) {
 
 async function api(action, payload = {}) {
   const headers = { "Content-Type": "application/json" };
-  if (token) headers["X-Token"] = token;
   let res;
   try {
     res = await fetch("/api", {
@@ -66,7 +58,6 @@ async function api(action, payload = {}) {
   } catch (err) {
     throw new Error("Cannot reach the Input Synapse server");
   }
-  if (res.status === 401) throw new Error("Not authorised — open the URL with ?token=… once");
   let data;
   try {
     data = await res.json();

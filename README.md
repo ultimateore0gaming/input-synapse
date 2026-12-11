@@ -72,7 +72,7 @@ Input Synapse web UI
 Open the **local** URL on the PC and the **network** URL on your phone (same
 Wi-Fi). Stop the server with `Ctrl+C`, or press **Quit** in the top bar to stop
 it from the browser (handy when you launched it without leaving a terminal
-open). Quit asks for confirmation and is protected by `--token` when enabled.
+open). Quit asks for confirmation first.
 
 ### Options
 
@@ -80,19 +80,11 @@ open). Quit asks for confirmation and is protected by `--token` when enabled.
 | --- | --- | --- |
 | `--host` | `0.0.0.0` | Bind address. Use `127.0.0.1` to disable phone access. |
 | `--port` | `8737` | HTTP port. |
-| `--token` | *(none)* | Require a shared token for API calls. |
 | `--config` | `~/.config/input-remapper-2` | Alternate input-remapper config dir. |
 
-With a token, start it once with the token and open the URL with `?token=…` a
-single time (it is remembered in the browser):
-
-```bash
-./run.sh --token mysecret
-# open http://192.168.1.50:8737/?token=mysecret
-```
-
-**Security:** the default bind is `0.0.0.0`, so anyone on your LAN can edit
-presets unless you pass `--token` (or bind `127.0.0.1`).
+**Security:** the default bind is `0.0.0.0`, so anyone on your LAN can open the
+UI and edit presets while the server is running. Bind `127.0.0.1` if you only
+need it on this PC, and press **Quit** when you are done.
 
 ## Phone / PWA
 
@@ -173,7 +165,6 @@ echo '{"action":"bootstrap"}' | python3 isynapse_cli.py
 | --- | --- |
 | `INPUT_REMAPPER_CONTROL` | Path to `input-remapper-control` if it is not in `PATH`. |
 | `INPUT_SYNAPSE_CONFIG` / `INPUT_REMAPPER_CONFIG` | Override the input-remapper config dir (default `~/.config/input-remapper-2`). |
-| `ISYN_WEB_TOKEN` | Default token, same as `--token`. |
 | `ISYN_DEBUG=1` | Print backend/debug messages to stderr. |
 
 ## Notes on the Orbweaver layout

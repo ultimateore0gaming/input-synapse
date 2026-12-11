@@ -24,7 +24,7 @@ import time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
@@ -32,7 +32,6 @@ sys.path.insert(0, str(ROOT.parent))
 import isynapse_cli  # noqa: E402
 
 STATIC = ROOT / "static"
-TOKEN = ""
 
 
 def lan_urls(port: int) -> list[str]:
@@ -76,12 +75,6 @@ class Handler(BaseHTTPRequestHandler):
         self._send(status, json.dumps(payload).encode("utf-8"),
                    "application/json; charset=utf-8")
 
-    def _authorised(self, query: dict) -> bool:
-        if not TOKEN:
-            return True
-        supplied = self.headers.get("X-Token") or (query.get("token") or [""])[0]
-        return supplied == TOKEN
-
     def _stop_server(self):
         time.sleep(0.4)
         sys.stderr.write("\n  shutdown requested from web UI\n")
@@ -122,12 +115,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         parsed = urlparse(self.path)
-        query = parse_qs(parsed.query)
         if parsed.path != "/api":
             self._json(HTTPStatus.NOT_FOUND, {"ok": False, "error": "not found"})
-            return
-        if not self._authorised(query):
-            self._json(HTTPStatus.UNAUTHORIZED, {"ok": False, "error": "bad token"})
             return
         try:
             length = int(self.headers.get("Content-Length") or 0)
@@ -151,23 +140,18 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main(argv: list[str] | None = None) -> int:
-    global TOKEN
     sys.stdout.reconfigure(line_buffering=True)
     parser = argparse.ArgumentParser(description="Input Synapse local web UI")
     parser.add_argument("--host", default="0.0.0.0",
                         help="bind address (default: 0.0.0.0 for phone access)")
     parser.add_argument("--port", type=int, default=8737,
                         help="port to listen on (default: 8737)")
-    parser.add_argument("--token", default=os.environ.get("ISYN_WEB_TOKEN", ""),
-                        help="optional shared token required by the API")
     parser.add_argument("--config", default="",
                         help="override input-remapper config dir")
     args = parser.parse_args(argv)
 
     if args.config:
         os.environ["INPUT_SYNAPSE_CONFIG"] = os.path.expanduser(args.config)
-    TOKEN = args.token or ""
-
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print("Input Synapse web UI")
     print(f"  local:   http://127.0.0.1:{args.port}/")
@@ -175,8 +159,6 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  network: {url}")
     print(f"  config:  {isynapse_cli.config_dir()}")
     print(f"  control: {isynapse_cli.control_bin()}")
-    if TOKEN:
-        print("  token:   required (append ?token=... to the URL once)")
     print("  press Ctrl+C to stop")
     try:
         httpd.serve_forever()
