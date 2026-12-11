@@ -231,5 +231,4 @@ webapp/static/       frontend (HTML/CSS/JS + PWA assets)
 isynapse_cli.py      headless JSON backend (input-remapper bridge)
 isynapse_core.py     Orbweaver slot layout + symbol formatting
 assets/icon.svg      icon artwork
-install-desktop.sh   optional app-menu shortcut
 ```
