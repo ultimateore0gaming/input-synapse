@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b100d">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>Input Synapse</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">INPUT <span>SYNAPSE</span></div>
+      <div class="top-actions">
+        <div class="status" id="daemon"><i></i> connecting…</div>
+        <button class="ghost small quit" id="shutdown" title="Stop the Input Synapse server">Quit</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="board">
+        <div class="device-row">
+          <select id="device" aria-label="Device"></select>
+          <button class="ghost" id="reload">Reload</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <span>KEYPAD</span>
+            <span class="subtle" id="preset-title"></span>
+          </div>
+          <div id="keypad" class="keypad"></div>
+          <div class="section-label">THUMB MODULE</div>
+          <div class="thumb">
+            <div id="dpad" class="dpad"></div>
+            <div id="thumbs" class="thumbs"></div>
+          </div>
+        </div>
+
+        <div id="dirty" class="dirty" hidden>
+          <span id="dirty-text"></span>
+          <button class="ghost" id="discard">Discard</button>
+          <button class="primary" id="save">Save</button>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="card">
+          <div class="card-head">
+            <span>PRESETS</span>
+            <button class="small" id="new-preset">+ New</button>
+          </div>
+          <div id="presets" class="preset-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><span>DEVICE</span></div>
+          <div class="actions">
+            <button class="primary" id="apply">Apply to device</button>
+            <button class="ghost" id="stop">Stop</button>
+            <button class="ghost" id="autoload-all">Autoload all</button>
+          </div>
+          <div class="meta" id="meta"></div>
+        </div>
+      </aside>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <div id="goodbye" class="goodbye" hidden>
+      <div class="card">
+        <div class="sheet-title">Server stopped</div>
+        <p class="subtle">You can close this tab. To start Input Synapse again, run
+          <code>./run.sh</code> and reload.</p>
+      </div>
+    </div>
+
+    <div id="editor" class="modal" hidden>
+      <div class="sheet">
+        <div class="sheet-head">
+          <div>
+            <div class="eyebrow" id="editor-num"></div>
+            <div class="sheet-title" id="editor-title"></div>
+          </div>
+          <button class="ghost small" id="editor-close">Close</button>
+        </div>
+        <label class="field-label" for="editor-symbol">OUTPUT SYMBOL</label>
+        <input id="editor-symbol" autocomplete="off" autocapitalize="off"
+               spellcheck="false" placeholder="KEY_ENTER, a, BTN_LEFT…">
+        <div id="quick" class="quick"></div>
+        <label class="field-label" for="editor-target">TARGET</label>
+        <select id="editor-target">
+          <option value="keyboard">keyboard</option>
+          <option value="mouse">mouse</option>
+          <option value="gamepad">gamepad</option>
+          <option value="keyboard + mouse">keyboard + mouse</option>
+        </select>
+        <div class="sheet-actions">
+          <button class="ghost" id="editor-clear">Clear mapping</button>
+          <button class="primary" id="editor-set">Set mapping</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="prompt" class="modal" hidden>
+      <div class="sheet narrow">
+        <div class="sheet-title" id="prompt-title">New preset</div>
+        <div class="subtle" id="prompt-message"></div>
+        <input id="prompt-input" autocomplete="off" placeholder="preset name">
+        <div class="sheet-actions">
+          <button class="ghost" id="prompt-cancel">Cancel</button>
+          <button class="primary" id="prompt-ok">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>

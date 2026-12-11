@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.log
+.env
+config.json
+presets/

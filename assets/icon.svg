@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111a13"/>
+      <stop offset="1" stop-color="#070b08"/>
+    </linearGradient>
+    <linearGradient id="key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5ff04a"/>
+      <stop offset="1" stop-color="#2f9a37"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="2.4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)" stroke="#2f9a37" stroke-width="2"/>
+  <g filter="url(#glow)" fill="url(#key)">
+    <rect x="32" y="30" width="14" height="14" rx="4" opacity=".55"/>
+    <rect x="51" y="26" width="14" height="14" rx="4" opacity=".7"/>
+    <rect x="70" y="26" width="14" height="14" rx="4"/>
+    <rect x="89" y="30" width="14" height="14" rx="4" opacity=".7"/>
+    <rect x="34" y="49" width="14" height="14" rx="4" opacity=".7"/>
+    <rect x="53" y="47" width="14" height="14" rx="4"/>
+    <rect x="72" y="47" width="14" height="14" rx="4"/>
+    <rect x="91" y="49" width="14" height="14" rx="4" opacity=".55"/>
+    <rect x="36" y="68" width="14" height="14" rx="4"/>
+    <rect x="55" y="68" width="14" height="14" rx="4"/>
+    <rect x="74" y="68" width="14" height="14" rx="4" opacity=".7"/>
+    <rect x="93" y="68" width="14" height="14" rx="4" opacity=".4"/>
+  </g>
+  <g stroke="#44d62c" stroke-width="3" stroke-linecap="round" fill="none" opacity=".85">
+    <path d="M40 98c8-6 12 6 20 0s12 6 28 0"/>
+  </g>
+  <circle cx="40" cy="98" r="3" fill="#5ff04a"/>
+  <circle cx="88" cy="98" r="3" fill="#5ff04a"/>
+</svg>
