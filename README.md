@@ -11,7 +11,7 @@ UI runs in your PC browser and on your phone over the local network.
 No Docker, no installed service, no auto-start. Start it when you want it,
 stop it with `Ctrl+C`.
 
-![icon](assets/icon.svg)
+![Input Synapse web UI](assets/screenshot.png)
 
 ## What it does
 
@@ -33,6 +33,19 @@ stop it with `Ctrl+C`.
   `input-remapper-control --list-devices` (with a built-in fallback).
 - Advanced / multi-input mappings already in a preset are **left untouched**.
 
+## Requirements
+
+- Linux with **input-remapper 2.x** installed and its daemon running.
+- **Python 3** with only the standard library — no pip packages.
+- `input-remapper-control` available in `PATH` (normally
+  `/usr/bin/input-remapper-control`).
+- A modern browser; a phone on the same network is optional.
+- A Razer Orbweaver for the visual keypad. Other input-remapper devices appear
+  in the device list, but the layout is Orbweaver-specific.
+
+Nothing is installed system-wide: no root, Docker, GTK/PyGObject, or background
+service is required.
+
 ## Quick start
 
 ```bash
@@ -52,7 +65,7 @@ Input Synapse web UI
   local:   http://127.0.0.1:8737/
   network: http://192.168.1.50:8737/
   config:  /home/you/.config/input-remapper-2
-  control: distrobox-host-exec input-remapper-control
+  control: /usr/bin/input-remapper-control
   press Ctrl+C to stop
 ```
 
@@ -87,21 +100,13 @@ Open the printed network URL on the phone and use *Add to Home Screen*. The
 app is a PWA, but browsers only register service workers on HTTPS or
 `localhost`; over plain LAN HTTP the UI still works, it just is not cached
 offline. Same command starts both the PC and phone experience — no separate
-app, no SSH.
+phone app.
 
-## input-remapper-control on immutable distros
+## Control binary
 
-On Bazzite / Fedora Atomic the UI is often run from a distrobox container while
-`input-remapper-control` lives on the host. The backend resolves the control
-binary in this order:
-
-1. `$INPUT_REMAPPER_CONTROL` (explicit override)
-2. `input-remapper-control` in `PATH`
-3. `distrobox-host-exec input-remapper-control`
-4. `host-spawn input-remapper-control`
-5. `flatpak-spawn --host input-remapper-control`
-
-If you are on the host itself and the binary is not in `PATH`:
+Input Synapse runs on the same machine as input-remapper and calls
+`input-remapper-control` from `PATH` (normally
+`/usr/bin/input-remapper-control`). If your install places it somewhere else:
 
 ```bash
 INPUT_REMAPPER_CONTROL=/usr/bin/input-remapper-control ./run.sh

@@ -5,7 +5,7 @@ This is the only component that talks to input-remapper. It reads and writes
 input-remapper presets and invokes ``input-remapper-control`` for device
 enumeration, symbol names, apply and stop.
 
-Protocol (used by the GUI, local or over SSH):
+Protocol (used by the web UI):
 
     echo '{"action": "presets", "device": "Razer Razer Orbweaver"}' \
         | python3 isynapse_cli.py
@@ -70,21 +70,13 @@ def presets_root() -> Path:
 def control_prefix() -> list[str]:
     """Command prefix that can invoke input-remapper-control.
 
-    Honors INPUT_REMAPPER_CONTROL, else uses a local binary, else falls back to
-    running it on the host (useful when the web UI runs inside a distrobox).
+    Honors INPUT_REMAPPER_CONTROL, otherwise uses the binary from PATH.
     """
     override = os.environ.get("INPUT_REMAPPER_CONTROL")
     if override:
         return [override]
     found = shutil.which("input-remapper-control")
-    if found:
-        return [found]
-    for wrapper in ("distrobox-host-exec", "host-spawn"):
-        if shutil.which(wrapper):
-            return [wrapper, "input-remapper-control"]
-    if shutil.which("flatpak-spawn"):
-        return ["flatpak-spawn", "--host", "input-remapper-control"]
-    return ["input-remapper-control"]
+    return [found or "input-remapper-control"]
 
 
 def control_bin() -> str:
